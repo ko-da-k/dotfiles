@@ -8,7 +8,9 @@ log = "present(@) | (trunk()..@).. | (trunk()..@)- | (trunk()..@)--"
 [aliases]
 l = ["log", "--limit", "20"]
 lb = ["log", "-r", "::@ | ::trunk()"] # log current branch and trunk
+lbs = ["log", "-r", "::@ | ::trunk()", "--limit", "20"] # log current branch and trunk
 lt = ["log", "-r", "::trunk()"] # log trunk
+lts = ["log", "-r", "::trunk()", "--limit", "20"] # log trunk
 lf = ["log", "-T", "my_log_oneline_full(self)", "-r", "::@ | ::trunk()", "--limit", "20"] # log full-sha
 ld = ["log", "-r", "present(@) | ancestors(immutable_heads().., 2) | present(trunk())"] # log default
 la = ["log", "-r", "all()"] # log all
