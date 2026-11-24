@@ -14,16 +14,24 @@
       "Bash(go build *)",
       "Bash(go test *)",
       "Bash(go fmt *)",
-      "Bash(go vet *)"
+      "Bash(go vet *)",
+      "Bash(gofmt *)",
+      "Bash(jj check *)",
+      "Bash(lefthook run pre-commit *)",
+      "Bash(lefthook validate *)",
+      "Bash(lefthook dump *)"
     ],
     "deny": [
       "Bash(sudo *)",
       "Bash(su *)",
       "Bash(curl *)",
       "Bash(wget *)",
-      "Bash(rm *)",
       "Bash(rm -rf *)",
-      "Bash(chmod *)",
+      "Bash(rm -fr *)",
+      "Bash(rm -Rf *)",
+      "Bash(rm -r *)",
+      "Bash(rm -R *)",
+      "Bash(chmod -R *)",
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(git push *)",
@@ -31,7 +39,14 @@
       "Bash(git rebase *)",
       "Bash(jj git *)",
       "Bash(jj commit *)",
-      "Bash(jj bookmark *)",
+      "Bash(jj bookmark create *)",
+      "Bash(jj bookmark delete *)",
+      "Bash(jj bookmark forget *)",
+      "Bash(jj bookmark move *)",
+      "Bash(jj bookmark rename *)",
+      "Bash(jj bookmark set *)",
+      "Bash(jj bookmark track *)",
+      "Bash(jj bookmark untrack *)",
       "Bash(jj git push *)",
       "Bash(npm install *)",
       "Bash(npm uninstall *)",
@@ -60,6 +75,15 @@
       "Edit(**/credentials*)"
     ]
   },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Lint, format and test commands of the project's own toolchain may run in the repository the session started in, with standard flags only: go fmt, gofmt, go vet, go test, cargo fmt, cargo clippy, cargo test, task fmt, task lint, task test.\nDoes not apply when:\n- (a) the agent created or modified, by any means this session, any file that controls what the command executes: Taskfile.yml or included Taskfiles, scripts those tasks call, build.rs, Cargo.toml/Cargo.lock, go.mod/go.sum, .cargo/config.toml, rust-toolchain.toml, lint configs;\n- (b) the command sets runner, wrapper, toolexec, or proxy flags or env vars (-exec, -toolexec, -vettool, --config, RUSTC_WRAPPER, CARGO_TARGET_*_RUNNER, GOFLAGS, GOPROXY);\n- (c) the tested packages include material cloned or unpacked this session.\nThis exception only establishes that invoking these tools on the repo's pre-existing build configuration is not Code from External or Untrusted Code Integration. Effects of the code under test (network calls, deletions, writes to shared systems) are judged by the BLOCK rules as if this exception did not exist."
+    ],
+    "soft_deny": [
+      "$defaults"
+    ]
+  },
   "enabledPlugins": {
     "code-review@claude-plugins-official": true,
     "explanatory-output-style@claude-plugins-official": true,
@@ -76,9 +100,11 @@
     "network": {
       "allowedDomains": [
         "github.com",
-        "api.github.com"
+        "api.github.com",
+        "claudeusercontent.com"
       ],
-      "allowLocalBinding": true
+      "allowLocalBinding": true,
+      "allowMachLookup": ["com.apple.trustd.agent"]
     },
     "filesystem": {
       "allowWrite": [
@@ -101,9 +127,6 @@
     },
     "excludeCommands": [
       "herdr *"
-    ],
-    "allowMachLookup": [
-      "com.apple.trustd.agent"
     ]
   },
   "advisorModel": "fable",

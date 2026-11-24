@@ -64,11 +64,15 @@ EOF
 設定分割に対応していないツールは、chezmoi が base と override を合成してファイルを生成する。
 生成されたファイルを直接編集しても、次の `chezmoi apply` で上書きされる。
 
-対象: `.claude/settings.json`, VS Code の `settings.json`/`keybindings.json`,
+対象: VS Code の `settings.json`/`keybindings.json`,
 `.config/zed/{settings,keymap}.json`, `.config/herdr/config.toml`, `.config/git/ignore`,
 `.config/pnpm/{rc,config.yaml}`, `.config/uv/uv.toml`, `.config/.bunfig.toml`, `.npmrc`
 
 `~/.config/chezmoi-overrides/` に `$HOME` からの相対パスでファイルを置くと、`chezmoi apply` で合成される。
+
+`.claude/settings.json` は対象外。Claude Code は自分で settings.json に書き込み、プロジェクト単位の
+`.claude/settings.local.json` という上書きの層も持つため、`chezmoi/base/.claude/settings.json` への symlink にしている。
+マシンやプロジェクトごとの差分は各プロジェクトの `.claude/settings.local.json` に書く。
 
 - JSON/TOML/YAML: キー単位でマージ（`chezmoi/.chezmoitemplates/merge-config`）
 - プレーンテキスト: base の末尾に追記（`chezmoi/.chezmoitemplates/append-config`）
