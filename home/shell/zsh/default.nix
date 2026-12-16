@@ -73,6 +73,7 @@
       export PATH=$PNPM_HOME/bin:$PATH
       export PATH=$BUN_INSTALL/bin:$PATH
       export PATH=$HOME/.krew/bin:$PATH
+      export PATH=$HOME/.pub-cache/bin:$PATH
       export PATH=$HOME/go/bin:$PATH
       export PATH=$HOME/.cargo/bin:$PATH
       export PATH=$HOME/.local/bin:$PATH

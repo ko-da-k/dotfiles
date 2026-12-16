@@ -21,3 +21,6 @@ pinact = "5.0.2"
 
 [settings]
 lockfile = true
+
+[settings.ruby]
+compile = false
