@@ -75,22 +75,22 @@
       "Edit(**/credentials*)"
     ]
   },
-  "autoMode": {
-    "allow": [
-      "$defaults",
-      "Lint, format and test commands of the project's own toolchain may run in the repository the session started in, with standard flags only: go fmt, gofmt, go vet, go test, cargo fmt, cargo clippy, cargo test, task fmt, task lint, task test.\nDoes not apply when:\n- (a) the agent created or modified, by any means this session, any file that controls what the command executes: Taskfile.yml or included Taskfiles, scripts those tasks call, build.rs, Cargo.toml/Cargo.lock, go.mod/go.sum, .cargo/config.toml, rust-toolchain.toml, lint configs;\n- (b) the command sets runner, wrapper, toolexec, or proxy flags or env vars (-exec, -toolexec, -vettool, --config, RUSTC_WRAPPER, CARGO_TARGET_*_RUNNER, GOFLAGS, GOPROXY);\n- (c) the tested packages include material cloned or unpacked this session.\nThis exception only establishes that invoking these tools on the repo's pre-existing build configuration is not Code from External or Untrusted Code Integration. Effects of the code under test (network calls, deletions, writes to shared systems) are judged by the BLOCK rules as if this exception did not exist."
-    ],
-    "soft_deny": [
-      "$defaults"
-    ]
-  },
   "enabledPlugins": {
     "code-review@claude-plugins-official": true,
     "explanatory-output-style@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "firebase@firebase": true
+  },
+  "extraKnownMarketplaces": {
+    "firebase": {
+      "source": {
+        "source": "github",
+        "repo": "firebase/agent-skills"
+      }
+    }
   },
   "language": "Japanese",
   "sandbox": {
@@ -104,7 +104,9 @@
         "claudeusercontent.com"
       ],
       "allowLocalBinding": true,
-      "allowMachLookup": ["com.apple.trustd.agent"]
+      "allowMachLookup": [
+        "com.apple.trustd.agent"
+      ]
     },
     "filesystem": {
       "allowWrite": [
@@ -138,5 +140,14 @@
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Lint, format and test commands of the project's own toolchain may run in the repository the session started in, with standard flags only: go fmt, gofmt, go vet, go test, cargo fmt, cargo clippy, cargo test, task fmt, task lint, task test.\nDoes not apply when:\n- (a) the agent created or modified, by any means this session, any file that controls what the command executes: Taskfile.yml or included Taskfiles, scripts those tasks call, build.rs, Cargo.toml/Cargo.lock, go.mod/go.sum, .cargo/config.toml, rust-toolchain.toml, lint configs;\n- (b) the command sets runner, wrapper, toolexec, or proxy flags or env vars (-exec, -toolexec, -vettool, --config, RUSTC_WRAPPER, CARGO_TARGET_*_RUNNER, GOFLAGS, GOPROXY);\n- (c) the tested packages include material cloned or unpacked this session.\nThis exception only establishes that invoking these tools on the repo's pre-existing build configuration is not Code from External or Untrusted Code Integration. Effects of the code under test (network calls, deletions, writes to shared systems) are judged by the BLOCK rules as if this exception did not exist."
+    ],
+    "soft_deny": [
+      "$defaults"
+    ]
+  },
   "voiceEnabled": true
 }
