@@ -178,4 +178,27 @@ if ($env.HERDR_PANE_ID? | is-not-empty) and (which herdr | is-not-empty) {
   herdr-pane-name-from-cwd $env.PWD
 }
 
+# --- Rex tab title -------------------------------------------------------------
+
+# タブ名 (サイドバー) を「cwd の末尾 2 要素 [branch]」にする
+# branch は cd しなくても変わるので、env_change.PWD ではなくプロンプトごとに
+# ターミナルのタイトル (OSC 2) として出す。branch は starship の
+# custom.jj_bookmark と同じく、jj なら最寄りの bookmark、それ以外は git の branch
+def rex-tab-title [] {
+  let dir = if $env.PWD == $env.HOME { "~" } else { $env.PWD | path split | last 2 | str join "/" }
+  let branch = if (^jj root | complete | get exit_code) == 0 {
+    ^jj log --ignore-working-copy -r 'heads(::@ & bookmarks())' --no-graph -T 'bookmarks.join(",")' --limit 1 | complete | get stdout | str trim
+  } else {
+    ^git branch --show-current | complete | get stdout | str trim
+  }
+  let title = if ($branch | is-empty) { $dir } else { $"($dir) [($branch)]" }
+  print --no-newline $"\e]2;($title)\u{7}"
+}
+
+if ($env.REX_BLOCK? | is-not-empty) {
+  $env.config.hooks.pre_prompt = (
+    $env.config.hooks.pre_prompt? | default [] | append {|| rex-tab-title }
+  )
+}
+
 source ~/.config/zoxide/.zoxide.nu

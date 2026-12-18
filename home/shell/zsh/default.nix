@@ -101,6 +101,31 @@
         add-zsh-hook chpwd _herdr_pane_name_from_cwd
         _herdr_pane_name_from_cwd
       fi
+
+      # Rex: タブ名 (サイドバー) を「cwd の末尾 2 要素 [branch]」にする。
+      # branch は cd しなくても変わるので、chpwd ではなくプロンプトごとに
+      # ターミナルのタイトル (OSC 2) として出す。branch は starship の
+      # custom.jj_bookmark と同じく、jj なら最寄りの bookmark、それ以外は git の branch
+      if [[ -n "$REX_BLOCK" ]]; then
+        _rex_tab_title() {
+          {
+            local dir branch
+            if [[ "$PWD" == "$HOME" ]]; then
+              dir="~"
+            else
+              dir="''${PWD:h:t}/''${PWD:t}"
+            fi
+            if jj root >/dev/null 2>&1; then
+              branch="$(jj log --ignore-working-copy -r 'heads(::@ & bookmarks())' --no-graph -T 'bookmarks.join(",")' --limit 1 2>/dev/null)"
+            else
+              branch="$(git branch --show-current 2>/dev/null)"
+            fi
+            print -n -- "\e]2;''${dir}''${branch:+ [$branch]}\a"
+          } &!
+        }
+        autoload -Uz add-zsh-hook
+        add-zsh-hook precmd _rex_tab_title
+      fi
     '';
   };
 }
