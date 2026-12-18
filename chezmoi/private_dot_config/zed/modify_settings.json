@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- includeTemplate "modify-local-merge-config" (dict "BasePath" "base/.config/zed/settings.json" "Format" "json" "Stdin" .chezmoi.stdin "Name" "~/.config/zed/settings.json") -}}

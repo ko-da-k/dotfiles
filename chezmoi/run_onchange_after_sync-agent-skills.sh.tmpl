@@ -1,4 +1,7 @@
 #!/bin/sh
+# skill の中身は symlink 経由で常に最新なので、張り直しが要るのは skill の増減時だけ。
+# run_onchange_ にして、下の一覧が変わったときだけ実行する (毎回 diff に出さない)。
+# skills: {{ range glob (joinPath .chezmoi.sourceDir "agent-skills/*") }}{{ base . }} {{ end }}
 set -eu
 
 HOME_DIR={{ .chezmoi.homeDir | quote }}

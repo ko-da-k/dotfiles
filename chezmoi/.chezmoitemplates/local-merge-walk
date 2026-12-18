@@ -1,0 +1,57 @@
+{{- /*
+  modify-local-merge-config から再帰的に呼ばれる。
+  includeTemplate はデータをコピーして渡すため、ここでは .Local を書き換えず、
+  「Base の値を書き込むべきパス」の一覧を JSON (list of list) で返す。
+
+    - Local に無いキー            → パスを返す (Prefer に関係なく補完)
+    - 両方 map                    → 再帰
+    - 両方 list で内容が異なる    → 差分要素を warn。Prefer=base ならパスを返す
+    - それ以外で値が異なる        → 差分を warn。Prefer=base ならパスを返す
+    - Base に無いキー             → 触らない (Local のみのキーは常に残る)
+    - Skip に含まれるパス         → 触らない (ListKeys の配列は呼び出し元で処理)
+
+  引数: dict "Base" <map> "Local" <map> "Path" <list> "Prefer" local|base "Skip" <list of dotted path> "Name" <ログ用の名前>
+*/ -}}
+{{- $preferBase := eq .Prefer "base" -}}
+{{- $winner := ternary "base wins" "local wins" $preferBase -}}
+{{- $paths := list -}}
+{{- range $key, $baseValue := .Base -}}
+{{-   $path := append $.Path $key -}}
+{{-   $dotted := join "." $path -}}
+{{-   if has $dotted $.Skip -}}
+{{-   else if not (hasKey $.Local $key) -}}
+{{-     $paths = append $paths $path -}}
+{{-   else -}}
+{{-     $localValue := index $.Local $key -}}
+{{-     if and (kindIs "map" $baseValue) (kindIs "map" $localValue) -}}
+{{-       $child := includeTemplate "local-merge-walk" (dict "Base" $baseValue "Local" $localValue "Path" $path "Prefer" $.Prefer "Skip" $.Skip "Name" $.Name) | fromJson -}}
+{{-       if $child }}{{ $paths = concat $paths $child }}{{ end -}}
+{{-     else if and (kindIs "slice" $baseValue) (kindIs "slice" $localValue) -}}
+{{-       if ne (toJson $baseValue) (toJson $localValue) -}}
+{{-         $setDiff := false -}}
+{{-         range $baseValue -}}
+{{-           if not (has . $localValue) -}}
+{{-             warnf "%s: %s: local is missing base element %s (%s)" $.Name $dotted (toJson .) $winner -}}
+{{-             $setDiff = true -}}
+{{-           end -}}
+{{-         end -}}
+{{-         range $localValue -}}
+{{-           if not (has . $baseValue) -}}
+{{-             if $preferBase -}}
+{{-               warnf "%s: %s: base is missing local element %s (%s)" $.Name $dotted (toJson .) $winner -}}
+{{-             end -}}
+{{-             $setDiff = true -}}
+{{-           end -}}
+{{-         end -}}
+{{-         if and $preferBase (not $setDiff) -}}
+{{-           warnf "%s: %s: order differs (%s)" $.Name $dotted $winner -}}
+{{-         end -}}
+{{-         if $preferBase }}{{ $paths = append $paths $path }}{{ end -}}
+{{-       end -}}
+{{-     else if ne (toJson $baseValue) (toJson $localValue) -}}
+{{-       warnf "%s: %s: local=%s base=%s (%s)" $.Name $dotted (toJson $localValue) (toJson $baseValue) $winner -}}
+{{-       if $preferBase }}{{ $paths = append $paths $path }}{{ end -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
+{{- $paths | toJson -}}

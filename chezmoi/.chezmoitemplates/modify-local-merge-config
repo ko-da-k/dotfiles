@@ -1,0 +1,83 @@
+{{- /*
+  modify_ ファイルから includeTemplate で呼ぶ、既存ファイルへの base マージ。
+  引数: dict "BasePath" <source 相対 path> "Format" json|toml|yaml "Stdin" .chezmoi.stdin "Name" <ログ用の名前>
+        [ "Prefer" "local" (default) | "base" ]
+        [ "ListKeys" (dict <配列の dotted path> <要素を突き合わせるキー名>) ]
+
+  - ターゲットが無い / 空         → base をそのまま出力 (初回復元)
+  - Local に無いキー               → base から補完
+  - base と local で値が食い違う   → stderr に warning。Prefer の側を採用
+                                     (配列は要素単位でマージせず、丸ごとどちらかを採用)
+  - Local にしか無いキー           → 常に残す
+  - ListKeys で指定した配列        → 要素をキーで突き合わせる。base にある要素だけ比較し
+                                     (食い違いは warn して Prefer の側)、local のみの要素は残し、
+                                     base のみの要素は末尾に追加。並び順は local を維持
+  - 書き込みが無ければ stdin をそのまま返し、再シリアライズによる整形差分を出さない
+*/ -}}
+{{- $stdin := .Stdin | default "" -}}
+{{- $prefer := get . "Prefer" | default "local" -}}
+{{- $base := dict -}}
+{{- $local := dict -}}
+{{- if eq .Format "toml" -}}
+{{-   $base = include .BasePath | fromToml -}}
+{{-   if trim $stdin }}{{ $local = fromToml $stdin }}{{ end -}}
+{{- else if eq .Format "yaml" -}}
+{{-   $base = include .BasePath | fromYaml -}}
+{{-   if trim $stdin }}{{ $local = fromYaml $stdin }}{{ end -}}
+{{- else -}}
+{{-   $base = include .BasePath | fromJsonc -}}
+{{-   if trim $stdin }}{{ $local = fromJsonc $stdin }}{{ end -}}
+{{- end -}}
+{{- $listKeys := get . "ListKeys" | default dict -}}
+{{- $paths := includeTemplate "local-merge-walk" (dict "Base" $base "Local" $local "Path" list "Prefer" $prefer "Skip" (keys $listKeys) "Name" .Name) | fromJson -}}
+{{- range $paths -}}
+{{-   $value := $base -}}
+{{-   range . }}{{ $value = index $value . }}{{ end -}}
+{{-   $local = setValueAtPath . $value $local -}}
+{{- end -}}
+{{- $listChanged := false -}}
+{{- range $dotted, $idKey := $listKeys -}}
+{{-   $baseList := $base -}}
+{{-   $localList := $local -}}
+{{-   range splitList "." $dotted -}}
+{{-     if and (kindIs "map" $baseList) (hasKey $baseList .) }}{{ $baseList = index $baseList . }}{{ else }}{{ $baseList = list }}{{ end -}}
+{{-     if and (kindIs "map" $localList) (hasKey $localList .) }}{{ $localList = index $localList . }}{{ else }}{{ $localList = list }}{{ end -}}
+{{-   end -}}
+{{-   $baseById := dict -}}
+{{-   range $baseList }}{{ $_ := set $baseById (toString (index . $idKey)) . }}{{ end -}}
+{{-   $seen := dict -}}
+{{-   $result := list -}}
+{{-   $changed := false -}}
+{{-   range $localList -}}
+{{-     $id := toString (index . $idKey) -}}
+{{-     $item := . -}}
+{{-     if hasKey $baseById $id -}}
+{{-       $baseItem := index $baseById $id -}}
+{{-       if ne (toJson .) (toJson $baseItem) -}}
+{{-         warnf "%s: %s[%s=%s]: local=%s base=%s (%s wins)" $.Name $dotted $idKey $id (toJson .) (toJson $baseItem) $prefer -}}
+{{-         if eq $prefer "base" }}{{ $item = $baseItem }}{{ $changed = true }}{{ end -}}
+{{-       end -}}
+{{-       $_ := set $seen $id true -}}
+{{-     end -}}
+{{-     $result = append $result $item -}}
+{{-   end -}}
+{{-   range $baseList -}}
+{{-     if not (hasKey $seen (toString (index . $idKey))) -}}
+{{-       $result = append $result . -}}
+{{-       $changed = true -}}
+{{-     end -}}
+{{-   end -}}
+{{-   if $changed -}}
+{{-     $local = setValueAtPath $dotted $result $local -}}
+{{-     $listChanged = true -}}
+{{-   end -}}
+{{- end -}}
+{{- if and (not $paths) (not $listChanged) -}}
+{{ $stdin }}
+{{- else if eq .Format "toml" -}}
+{{ $local | toToml }}
+{{- else if eq .Format "yaml" -}}
+{{ $local | toYaml }}
+{{- else -}}
+{{ $local | toPrettyJson }}
+{{- end -}}

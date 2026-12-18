@@ -1,0 +1,3 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* OmniWM はすべて base 優先 (食い違いは warn)。local にしか無いキー・hotkey (Unassigned など) は残す */ -}}
+{{- includeTemplate "modify-local-merge-config" (dict "BasePath" "base/.config/omniwm/settings.toml" "Format" "toml" "Stdin" .chezmoi.stdin "Name" "~/.config/omniwm/settings.toml" "Prefer" "base" "ListKeys" (dict "hotkeys" "id")) -}}

@@ -1,0 +1,387 @@
+[[hotkeys]]
+binding = "Option+Command+1"
+id = "toggleScratchpad.1"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+1"
+id = "assignFocusedWindowToScratchpad.1"
+
+[[hotkeys]]
+binding = "Option+Command+2"
+id = "toggleScratchpad.2"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+2"
+id = "assignFocusedWindowToScratchpad.2"
+
+[[hotkeys]]
+binding = "Option+Command+3"
+id = "toggleScratchpad.3"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+3"
+id = "assignFocusedWindowToScratchpad.3"
+
+[[hotkeys]]
+binding = "Option+Command+4"
+id = "toggleScratchpad.4"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+4"
+id = "assignFocusedWindowToScratchpad.4"
+
+[[hotkeys]]
+binding = "Option+Command+5"
+id = "toggleScratchpad.5"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+5"
+id = "assignFocusedWindowToScratchpad.5"
+
+[[hotkeys]]
+binding = "Option+Command+6"
+id = "toggleScratchpad.6"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+6"
+id = "assignFocusedWindowToScratchpad.6"
+
+[[hotkeys]]
+binding = "Option+Command+7"
+id = "toggleScratchpad.7"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+7"
+id = "assignFocusedWindowToScratchpad.7"
+
+[[hotkeys]]
+binding = "Option+Command+8"
+id = "toggleScratchpad.8"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+8"
+id = "assignFocusedWindowToScratchpad.8"
+
+[[hotkeys]]
+binding = "Option+Command+9"
+id = "toggleScratchpad.9"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+9"
+id = "assignFocusedWindowToScratchpad.9"
+
+[[hotkeys]]
+binding = "Option+Command+0"
+id = "toggleScratchpad.10"
+
+[[hotkeys]]
+binding = "Option+Shift+Command+0"
+id = "assignFocusedWindowToScratchpad.10"
+
+[[hotkeys]]
+binding = "Option+1"
+id = "switchWorkspace.0"
+
+[[hotkeys]]
+binding = "Option+Shift+1"
+id = "moveToWorkspace.0"
+
+[[hotkeys]]
+binding = "Option+2"
+id = "switchWorkspace.1"
+
+[[hotkeys]]
+binding = "Option+Shift+2"
+id = "moveToWorkspace.1"
+
+[[hotkeys]]
+binding = "Option+3"
+id = "switchWorkspace.2"
+
+[[hotkeys]]
+binding = "Option+Shift+3"
+id = "moveToWorkspace.2"
+
+[[hotkeys]]
+binding = "Option+4"
+id = "switchWorkspace.3"
+
+[[hotkeys]]
+binding = "Option+Shift+4"
+id = "moveToWorkspace.3"
+
+[[hotkeys]]
+binding = "Option+5"
+id = "switchWorkspace.4"
+
+[[hotkeys]]
+binding = "Option+Shift+5"
+id = "moveToWorkspace.4"
+
+[[hotkeys]]
+binding = "Option+6"
+id = "switchWorkspace.5"
+
+[[hotkeys]]
+binding = "Option+Shift+6"
+id = "moveToWorkspace.5"
+
+[[hotkeys]]
+binding = "Option+7"
+id = "switchWorkspace.6"
+
+[[hotkeys]]
+binding = "Option+Shift+7"
+id = "moveToWorkspace.6"
+
+[[hotkeys]]
+binding = "Option+8"
+id = "switchWorkspace.7"
+
+[[hotkeys]]
+binding = "Option+Shift+8"
+id = "moveToWorkspace.7"
+
+[[hotkeys]]
+binding = "Option+9"
+id = "switchWorkspace.8"
+
+[[hotkeys]]
+binding = "Option+Shift+9"
+id = "moveToWorkspace.8"
+
+[[hotkeys]]
+binding = "Control+Option+Tab"
+id = "workspaceBackAndForth"
+
+[[hotkeys]]
+binding = "Option+H"
+id = "focus.left"
+
+[[hotkeys]]
+binding = "Option+J"
+id = "focus.down"
+
+[[hotkeys]]
+binding = "Option+K"
+id = "focus.up"
+
+[[hotkeys]]
+binding = "Option+L"
+id = "focus.right"
+
+[[hotkeys]]
+binding = "Option+Tab"
+id = "focusPrevious"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+Up Arrow"
+id = "moveWindowToWorkspaceUp"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+Down Arrow"
+id = "moveWindowToWorkspaceDown"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+Page Up"
+id = "moveColumnToWorkspaceUp"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+Page Down"
+id = "moveColumnToWorkspaceDown"
+
+[[hotkeys]]
+binding = "Option+Shift+H"
+id = "move.left"
+
+[[hotkeys]]
+binding = "Option+Shift+J"
+id = "move.down"
+
+[[hotkeys]]
+binding = "Option+Shift+K"
+id = "move.up"
+
+[[hotkeys]]
+binding = "Option+Shift+L"
+id = "move.right"
+
+[[hotkeys]]
+binding = "Control+Command+Tab"
+id = "focusMonitorNext"
+
+[[hotkeys]]
+binding = "Control+Command+Grave"
+id = "focusMonitorLast"
+
+[[hotkeys]]
+binding = "Option+Command+Left Arrow"
+id = "moveWorkspaceToMonitor.left"
+
+[[hotkeys]]
+binding = "Option+Command+Right Arrow"
+id = "moveWorkspaceToMonitor.right"
+
+[[hotkeys]]
+binding = "Option+Command+Up Arrow"
+id = "moveWorkspaceToMonitor.up"
+
+[[hotkeys]]
+binding = "Option+Command+Down Arrow"
+id = "moveWorkspaceToMonitor.down"
+
+[[hotkeys]]
+binding = "Option+Shift+Left Arrow"
+id = "moveWindowToMonitor.left"
+
+[[hotkeys]]
+binding = "Option+Shift+Right Arrow"
+id = "moveWindowToMonitor.right"
+
+[[hotkeys]]
+binding = "Option+Shift+Up Arrow"
+id = "moveWindowToMonitor.up"
+
+[[hotkeys]]
+binding = "Option+Shift+Down Arrow"
+id = "moveWindowToMonitor.down"
+
+[[hotkeys]]
+binding = "Option+Return"
+id = "toggleFullscreen"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+H"
+id = "moveColumn.left"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+L"
+id = "moveColumn.right"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+K"
+id = "moveColumn.up"
+
+[[hotkeys]]
+binding = "Control+Option+Shift+J"
+id = "moveColumn.down"
+
+[[hotkeys]]
+binding = "Control+Option+Home"
+id = "moveColumnToFirst"
+
+[[hotkeys]]
+binding = "Control+Option+End"
+id = "moveColumnToLast"
+
+[[hotkeys]]
+binding = "Option+T"
+id = "toggleColumnTabbed"
+
+[[hotkeys]]
+binding = "Option+Home"
+id = "focusColumnFirst"
+
+[[hotkeys]]
+binding = "Option+End"
+id = "focusColumnLast"
+
+[[hotkeys]]
+binding = "Control+Option+1"
+id = "focusColumn.0"
+
+[[hotkeys]]
+binding = "Control+Option+2"
+id = "focusColumn.1"
+
+[[hotkeys]]
+binding = "Control+Option+3"
+id = "focusColumn.2"
+
+[[hotkeys]]
+binding = "Control+Option+4"
+id = "focusColumn.3"
+
+[[hotkeys]]
+binding = "Control+Option+5"
+id = "focusColumn.4"
+
+[[hotkeys]]
+binding = "Control+Option+6"
+id = "focusColumn.5"
+
+[[hotkeys]]
+binding = "Control+Option+7"
+id = "focusColumn.6"
+
+[[hotkeys]]
+binding = "Control+Option+8"
+id = "focusColumn.7"
+
+[[hotkeys]]
+binding = "Control+Option+9"
+id = "focusColumn.8"
+
+[[hotkeys]]
+binding = "Option+Period"
+id = "cycleSizeForward"
+
+[[hotkeys]]
+binding = "Option+Comma"
+id = "cycleSizeBackward"
+
+[[hotkeys]]
+binding = "Option+Shift+F"
+id = "toggleContainerFullPrimarySpan"
+
+[[hotkeys]]
+binding = "Control+Option+F"
+id = "expandContainerToAvailablePrimarySpan"
+
+[[hotkeys]]
+binding = "Control+Option+R"
+id = "resetWindowSecondarySpan"
+
+[[hotkeys]]
+binding = "Option+Minus"
+id = "resizeContainerPrimarySpan.shrink"
+
+[[hotkeys]]
+binding = "Option+Equal"
+id = "resizeContainerPrimarySpan.grow"
+
+[[hotkeys]]
+binding = "Option+Shift+Minus"
+id = "resizeWindowSecondarySpan.shrink"
+
+[[hotkeys]]
+binding = "Option+Shift+Equal"
+id = "resizeWindowSecondarySpan.grow"
+
+[[hotkeys]]
+binding = "Option+Shift+B"
+id = "balanceSizes"
+
+[[hotkeys]]
+binding = "Control+Option+Space"
+id = "openCommandPalette"
+
+[[hotkeys]]
+binding = "Option+Shift+R"
+id = "raiseAllFloatingWindows"
+
+[[hotkeys]]
+binding = "Option+Shift+Space"
+id = "toggleFocusedWindowFloating"
+
+[[hotkeys]]
+binding = "Control+Option+M"
+id = "openMenuAnywhere"
+
+[[hotkeys]]
+binding = "Option+Grave"
+id = "toggleQuakeTerminal"
+
+[[hotkeys]]
+binding = "Option+Shift+O"
+id = "toggleOverview"

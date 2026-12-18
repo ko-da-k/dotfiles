@@ -11,8 +11,12 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: mixed-line-ending
+      # chezmoi の modify_ ファイルはターゲットと同じ拡張子を持つが中身はテンプレート。
+      # .tmpl を付けられないので構文チェックから外す。
       - id: check-yaml
+        exclude: (^|/)modify_[^/]*$
       - id: check-toml
+        exclude: (^|/)modify_[^/]*$
       - id: detect-private-key
   - repo: local
     hooks:
