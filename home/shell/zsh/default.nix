@@ -45,6 +45,11 @@
       zle -N edit-command-line
       bindkey '^X^E' edit-command-line
 
+      # ghostty は ctrl+tab / ctrl+shift+tab で CSI u (herdr の workspace 移動用) を送る。
+      # herdr の外の zsh では何もしないようにして、"9;5u" などが入力されるのを防ぐ
+      bindkey -s '\e[9;5u' ""
+      bindkey -s '\e[9;6u' ""
+
       # Nix
       if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
         . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'

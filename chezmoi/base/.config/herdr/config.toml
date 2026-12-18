@@ -2,13 +2,21 @@ onboarding = false
 [keys]
 last_pane = "prefix+;"
 
-previous_workspace = "prefix+("
-next_workspace = "prefix+)"
+# Rex の session.previous / session.next に合わせて ctrl+shift+tab / ctrl+tab でも移動する。
+# ghostty は既定でこのキーをタブ切り替えに使うので、ghostty の config で unbind している
+previous_workspace = ["prefix+(", "ctrl+shift+tab"]
+next_workspace = ["prefix+)", "ctrl+tab"]
 switch_workspace = "prefix+alt+1..9"
 
 previous_agent = "prefix+ctrl+("
 next_agent = "prefix+ctrl+)"
 focus_agent = "prefix+ctrl+1..9"
+
+# Rex の pane.move に合わせて、prefix+shift+hjkl でその方向の pane と入れ替える
+swap_pane_left = "prefix+shift+h"
+swap_pane_down = "prefix+shift+j"
+swap_pane_up = "prefix+shift+k"
+swap_pane_right = "prefix+shift+l"
 
 [[keys.command]]
 key = "prefix+t"
