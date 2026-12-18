@@ -83,12 +83,39 @@
       # zoxide
       eval "$(zoxide init zsh)"
 
-      # herdr: pane 名を cwd の末尾 2 要素にして、分割した pane の repo を見分ける。
+      # タブ名・pane 名に出す repo 名。サブディレクトリにいても repo 名だけを出す。
+      #   jj : 元 repo 名。default 以外の workspace なら「repo@workspace」
+      #   git: toplevel のディレクトリ名
+      #   それ以外: 何も出さない (呼び出し側で cwd を出す)
+      # secondary workspace の .jj/repo は元 repo の .jj/repo を指すパスを書いたファイル
+      _repo_label() {
+        local ws root repo_dir
+        if root="$(jj --ignore-working-copy workspace root 2>/dev/null)"; then
+          if [[ -f "$root/.jj/repo" ]]; then
+            repo_dir="$(<"$root/.jj/repo")"
+            [[ "$repo_dir" == /* ]] || repo_dir="$root/.jj/$repo_dir"
+            root="''${repo_dir:A:h:h}"
+          fi
+          ws="$(jj --ignore-working-copy workspace list -T 'if(self.current_workspace(), self.name())' 2>/dev/null)"
+          if [[ -n "$ws" && "$ws" != default ]]; then
+            print -r -- "''${root:t}@$ws"
+          else
+            print -r -- "''${root:t}"
+          fi
+        elif root="$(git rev-parse --show-toplevel 2>/dev/null)"; then
+          print -r -- "''${root:t}"
+        fi
+      }
+
+      # herdr: pane 名を repo 名 (jj の workspace なら「repo@workspace」) にして、
+      # 分割した pane の repo を見分ける。repo 外では cwd の末尾 2 要素にする。
       # workspace の先頭 pane なら、同じ値を spaces の $cwd としても報告する
       if [[ -n "$HERDR_PANE_ID" ]] && (( $+commands[herdr] )); then
         _herdr_pane_name_from_cwd() {
           {
-            local name="''${PWD:h:t}/''${PWD:t}"
+            local name
+            name="$(_repo_label)"
+            [[ -n "$name" ]] || name="''${PWD:h:t}/''${PWD:t}"
             herdr pane rename "$HERDR_PANE_ID" "$name"
             local first
             first="$(herdr pane list --workspace "$HERDR_WORKSPACE_ID" | jq -r '.result.panes[0].pane_id // empty')"
@@ -102,15 +129,19 @@
         _herdr_pane_name_from_cwd
       fi
 
-      # Rex: タブ名 (サイドバー) を「cwd の末尾 2 要素 [branch]」にする。
+      # Rex: タブ名 (サイドバー) を「repo 名 [branch]」にする。
       # branch は cd しなくても変わるので、chpwd ではなくプロンプトごとに
       # ターミナルのタイトル (OSC 2) として出す。branch は starship の
-      # custom.jj_bookmark と同じく、jj なら最寄りの bookmark、それ以外は git の branch
+      # custom.jj_bookmark と同じく、jj なら最寄りの bookmark、それ以外は git の branch。
+      # repo 名は jj の workspace なら「repo@workspace」、repo 外では cwd の末尾 2 要素
       if [[ -n "$REX_BLOCK" ]]; then
         _rex_tab_title() {
           {
             local dir branch
-            if [[ "$PWD" == "$HOME" ]]; then
+            dir="$(_repo_label)"
+            if [[ -n "$dir" ]]; then
+              :
+            elif [[ "$PWD" == "$HOME" ]]; then
               dir="~"
             else
               dir="''${PWD:h:t}/''${PWD:t}"

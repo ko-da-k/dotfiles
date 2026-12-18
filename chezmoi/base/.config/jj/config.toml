@@ -31,6 +31,9 @@ jj st
 #       -> ~/ghq/github.com/foo/bar-jj-workspaces/feat
 # name は先頭の位置引数か --name で渡す。2 つ目以降の位置引数は -r の revset になる。
 # それ以外のオプションは jj workspace add にそのまま渡す。
+# --colocate を明示しない限り --no-colocate で作る。jj は git worktree を相対パスで作り
+# .git/config に extensions.relativeworktrees を立てるが、Nix (libgit2) はこの拡張に
+# 未対応で、flake の repo を開けなくなるため。
 wadd = ["util", "exec", "--", "bash", "-c", """
 set -euo pipefail
 
@@ -41,9 +44,11 @@ usage() {
 
 name=""
 args=()
+colocate=""
 while (($# > 0)); do
   case "$1" in
     -h | --help) usage; exit 0 ;;
+    --colocate | --no-colocate) colocate="$1"; shift ;;
     --name) name="${2:?--name requires a value}"; shift 2 ;;
     --name=*) name="${1#--name=}"; shift ;;
     # 値を取るオプションは値ごと渡す (値を name と取り違えないため)
@@ -76,8 +81,9 @@ fi
 dest="$(dirname "$root")/$(basename "$root")-jj-workspaces/$name"
 
 mkdir -p "$(dirname "$dest")"
-jj workspace add --name "$name" "${args[@]}" "$dest"
+jj workspace add --name "$name" "${colocate:---no-colocate}" "${args[@]}" "$dest"
 """, ""]
+wl = ["workspace", "list"]
 bup = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@-"]
 bo = ["util", "exec", "--", "bash", "-c", """
 set -euxo pipefail
