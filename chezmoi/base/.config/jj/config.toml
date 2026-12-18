@@ -26,6 +26,58 @@ echo "---------- status ----------"
 echo ""
 jj st
 """]
+# workspace を repo と並列の <repo>-jj-workspaces/<name> に作る。
+#   例: ~/ghq/github.com/foo/bar で `jj wadd feat main` (= `jj wadd feat -r main`)
+#       -> ~/ghq/github.com/foo/bar-jj-workspaces/feat
+# name は先頭の位置引数か --name で渡す。2 つ目以降の位置引数は -r の revset になる。
+# それ以外のオプションは jj workspace add にそのまま渡す。
+wadd = ["util", "exec", "--", "bash", "-c", """
+set -euo pipefail
+
+usage() {
+  echo "Usage: jj wadd <name> [<revset>...] [jj workspace add options...]" >&2
+  echo "       jj wadd --name <name> [jj workspace add options...]" >&2
+}
+
+name=""
+args=()
+while (($# > 0)); do
+  case "$1" in
+    -h | --help) usage; exit 0 ;;
+    --name) name="${2:?--name requires a value}"; shift 2 ;;
+    --name=*) name="${1#--name=}"; shift ;;
+    # 値を取るオプションは値ごと渡す (値を name と取り違えないため)
+    -r | --revision | -m | --message | --sparse-patterns)
+      args+=("$1" "${2:?$1 requires a value}"); shift 2 ;;
+    --) shift; args+=("$@"); break ;;
+    -*) args+=("$1"); shift ;;
+    *)
+      # 先頭の位置引数は name、以降は親 revision (-r) として扱う
+      if [[ -z "$name" ]]; then name="$1"; else args+=(-r "$1"); fi
+      shift ;;
+  esac
+done
+
+if [[ -z "$name" ]]; then
+  usage
+  exit 1
+fi
+
+# 既存の workspace 内で実行されても元 repo を基準にする。
+# secondary workspace の .jj/repo は元 repo の .jj/repo を指すパスを書いたファイル
+# (古い repo では default workspace のパスが記録されておらず
+# `jj workspace root --name default` が使えないため、こちらで辿る)
+root="$(jj --ignore-working-copy workspace root)"
+if [[ -f "$root/.jj/repo" ]]; then
+  repo_dir="$(cat "$root/.jj/repo")"
+  [[ "$repo_dir" == /* ]] || repo_dir="$root/.jj/$repo_dir"
+  root="$(cd "$repo_dir/../.." && pwd)"
+fi
+dest="$(dirname "$root")/$(basename "$root")-jj-workspaces/$name"
+
+mkdir -p "$(dirname "$dest")"
+jj workspace add --name "$name" "${args[@]}" "$dest"
+""", ""]
 bup = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@-"]
 bo = ["util", "exec", "--", "bash", "-c", """
 set -euxo pipefail
