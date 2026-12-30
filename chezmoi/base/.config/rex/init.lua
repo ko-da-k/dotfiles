@@ -5,7 +5,7 @@ rex.bind("ctrl+b>shift+0", "session.next")     -- :7 next_workspace = "prefix+)"
 rex.bind("ctrl+b>shift+9", "session.previous") -- :9 previous_workspace = "prefix+("
 
 -- tmux-style prefix keys
-rex.bind("ctrl+b>shift+4", "session.rename")                       -- prefix+$
+rex.bind("ctrl+b>r", "session.rename")
 rex.bind("ctrl+b>h", "pane.focus", { direction = "left" })         -- focus the pane to the left
 rex.bind("ctrl+b>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+b>k", "pane.focus", { direction = "up" })
