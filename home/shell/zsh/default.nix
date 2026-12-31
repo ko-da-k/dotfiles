@@ -34,7 +34,12 @@
       export XDG_CACHE_HOME=$HOME/.cache
 
       # brew
-      eval $(/opt/homebrew/bin/brew shellenv)
+      # mise bootstrap で入れた Mac には brew コマンドがないので、PATH だけを通す
+      if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      else
+        export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+      fi
     '';
     initContent = ''
       # Deduplicate PATH entries (macOS path_helper can cause duplicates)

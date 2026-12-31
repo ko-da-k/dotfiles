@@ -1,0 +1,21 @@
+# 新しい Mac のセットアップの入口。手順は README.md の Setup を参照。
+# 常用するツールのバージョンは chezmoi/base/.config/mise/config.toml で管理する。
+
+# 古い mise では bootstrap が experimental で、サブコマンドも異なる
+min_version = "2026.12.22"
+
+# mise が Homebrew のパッケージを直接取得する。brew コマンド自体は入らない。
+# このリポジトリの設定が前提にしているものだけを書く。
+[bootstrap.packages]
+"brew:ca-certificates" = { os = "macos" } # home.nix の NIX_SSL_CERT_FILE が参照する
+"brew:git" = { os = "macos" }
+
+# mise bootstrap の最後に毎回実行されるので、再実行しても安全なコマンドだけを書く
+[tasks.bootstrap]
+description = "home-manager と chezmoi を適用し、常用ツールをインストールする"
+raw = true # 初回の chezmoi init が profile を対話で尋ねるため
+run = [
+  "make install-home-manager",
+  "chezmoi init --apply --source .",
+  "mise install", # chezmoi が配った ~/.config/mise/config.toml のツールを入れる
+]

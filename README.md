@@ -2,18 +2,49 @@
 
 ## Setup
 
-1. Nix をインストールする
-2. `make switch` — home-manager が chezmoi を含む必要なツールをインストールする
-3. `chezmoi init --apply --source .`（このリポジトリの `chezmoi/` を source として使う。
-   `.chezmoiroot` で source directory がこのリポジトリ直下、実体は `chezmoi/` 以下と定義されている）
-   - 初回のみ `profile`（personal/work）を尋ねられる。回答は `~/.config/chezmoi/chezmoi.toml`
-     （このリポジトリの外・Git 管理対象外）に保存される
-   - 2回目以降の反映は `chezmoi apply` のみでよい
+対象は Apple Silicon の Mac。Nix と mise を入れ、残りは `mise bootstrap` に任せる。
+ツールの導入方法は公式を確認して入れること
+
+1. Command Line Tools を入れる（`git` と `make` を使うため）
+2. [Nix](https://nixos.org/download/) を入れ、終わったらターミナルを開き直す
+3. [mise](https://mise.jdx.dev/installing-mise.html) を入れる（`~/.local/bin/mise` に置かれる）
+4. このリポジトリを HTTPS で clone する。SSH 鍵はまだ要らない。`flake.nix` が参照するので、パスは変えない
+5. 内容を確認してから bootstrap を起動する
+
+   ```sh
+   mise trust
+   mise bootstrap --dry-run
+   mise bootstrap
+   ```
+
+   初回のみ `profile`（personal/work）を尋ねられる。回答は `~/.config/chezmoi/chezmoi.toml` （このリポジトリの外・Git 管理対象外）に保存される。
+
+`mise bootstrap` は `mise.toml` に従って次の順に実行する。途中で止まったら、直してから再実行すればよい。
+
+1. `[bootstrap.packages]` の Homebrew パッケージとアプリを入れる（`brew` コマンド自体は入らない）
+2. `make install-home-manager` — home-manager が chezmoi を含む必要なツールをインストールする
+3. `chezmoi init --apply --source .` — dotfiles を展開する（`.chezmoiroot` により、実体は `chezmoi/` 以下）
 4. `mise install` — Nushell と language toolchain をインストールする
+
+### セットアップ済みの Mac
+
+mise が `mise.toml` の `min_version` より古いか、`mise.toml` を trust していないと、このリポジトリ内で
+mise 経由のツール（`prek` など）がエラーになる。先に次を実行する。
+
+```sh
+mise self-update
+mise trust
+```
+
+手動で入れたアプリがある Mac では、`mise bootstrap` が cask の引き継ぎに失敗して止まることがある。
+`mise bootstrap --skip packages` でパッケージの導入を飛ばせる。
+
+### 責務の分担
 
 パッケージのインストール（Nix/home-manager）と dotfiles の展開（chezmoi）は責務が分かれている。
 - `home.nix` / `home/**`: Nix パッケージのインストールを管理
 - `chezmoi/**`: dotfiles（symlink・テンプレート）の展開を管理
+- `mise.toml`: 上の 2 つを呼び出す bootstrap と、Homebrew パッケージを管理
 
 ## Nushell
 

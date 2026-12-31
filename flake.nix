@@ -28,8 +28,13 @@
         overlays = [ herdr.overlays.default ];
       };
 
-      # マシン固有の設定はここを編集する（single source of truth）
-      username = "ko-da-k"; # OS のユーザー名（マシンによって変わる）
+      # OS のユーザー名はマシンによって変わるので、実行中のユーザーから取得する。
+      # 環境変数を読むため --impure が必要（Makefile で付けている）
+      username =
+        let
+          user = builtins.getEnv "USER";
+        in
+        if user != "" then user else throw "USER を取得できません。make を使うか、--impure を付けてください";
       homeDirectory = "/Users/${username}"; # macOS のホームディレクトリ
     in
     {
@@ -40,6 +45,7 @@
 
         extraSpecialArgs = {
           inherit username homeDirectory;
+          # ko-da-k は GitHub のアカウント名なので、OS のユーザー名とは連動しない
           dotfilesPath = "${homeDirectory}/ghq/github.com/ko-da-k/dotfiles";
         };
       };
