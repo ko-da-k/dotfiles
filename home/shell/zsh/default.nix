@@ -61,6 +61,11 @@
       fi
       # End Nix
 
+      # Secretive の SSH agent を使う。入れていない Mac では既存の agent のままにする
+      if [[ -S "$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh" ]]; then
+        export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+      fi
+
       # fzf
       export FZF_DEFAULT_OPTS=" \
       --color=bg+:#363a4f,bg:#24273a,spinner:#f4dbd6,hl:#ed8796 \

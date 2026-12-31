@@ -1,8 +1,14 @@
 #:schema https://docs.jj-vcs.dev/latest/config-schema.json
 
-# [user] is defined in conf.d/user.toml (not managed by dotfiles)
+# [user] と署名に使う鍵 (signing.key など) は conf.d/user.toml に書く (not managed by dotfiles)
+
+# commit や書き換えでは署名せず、push するときに未署名の自分の commit だけを署名する
+[signing]
+behavior = "drop"
+backend = "ssh"
 
 [revsets]
+git-sign-on-push = "~signed() & mine()"
 log = "present(@) | (trunk()..@).. | (trunk()..@)- | (trunk()..@)--"
 
 [aliases]

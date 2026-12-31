@@ -19,6 +19,8 @@
 
    初回のみ `profile`（personal/work）を尋ねられる。回答は `~/.config/chezmoi/chezmoi.toml` （このリポジトリの外・Git 管理対象外）に保存される。
 
+6. ターミナルを開き直し、[SSH 鍵と署名](#ssh-鍵と署名)を設定する
+
 `mise bootstrap` は `mise.toml` に従って次の順に実行する。途中で止まったら、直してから再実行すればよい。
 
 1. `[bootstrap.packages]` の Homebrew パッケージとアプリを入れる（`brew` コマンド自体は入らない）
@@ -45,6 +47,53 @@ mise trust
 - `home.nix` / `home/**`: Nix パッケージのインストールを管理
 - `chezmoi/**`: dotfiles（symlink・テンプレート）の展開を管理
 - `mise.toml`: 上の 2 つを呼び出す bootstrap と、Homebrew パッケージを管理
+
+## SSH 鍵と署名
+
+[Secretive](https://github.com/maxgoedjen/secretive) で鍵を管理する
+
+| 用途 | 保護レベル | GitHub への登録 | 指定する場所 |
+|---|---|---|---|
+| 接続 | 認証を要求する | Authentication Key | `~/.ssh/config` の `IdentityFile` |
+| 署名 | 通知 | Signing Key のみ | jj の `signing.key`, `~/.gitconfig`, `~/.gitallowedsigners` の署名鍵 |
+
+jj は push のときに未署名の commit を 1 件ずつ署名するので、認証が必須の鍵だとその数だけ Touch ID を求められる。
+そのため署名用の鍵を分けて通知だけにし、GitHub に接続できる鍵は認証を必須にする。
+
+`~/.ssh/config` と鍵は各 Mac で管理し、このリポジトリには入れない。
+Secretive のソケットがあれば、zsh が `SSH_AUTH_SOCK` をそこに向ける（`home/shell/zsh/default.nix`）。
+署名はこの変数で Secretive を見つけるので、Dock から起動したアプリなど zsh を通らない環境では失敗することがある。
+接続は `~/.ssh/config` の設定が効くので、その影響を受けない。
+
+secretive のガイドに従いセットアップを完了させた後、以下の設定を行う
+
+1. 接続を確認する
+
+   ```sh
+   ssh -T git@github.com
+   ```
+
+2. `~/.config/jj/conf.d/user.toml` に名前、メールアドレス、署名用の鍵を書く
+
+   ```toml
+   [user]
+   name = "..."
+   email = "..."
+
+   [signing]
+   key = "<secretiveの公開鍵のパス>"
+   ```
+
+3. HTTPS で clone したこのリポジトリの push 先を SSH に変える
+
+   ```sh
+   git remote set-url origin git@github.com:ko-da-k/dotfiles.git
+   ```
+
+署名するのは push のときだけで、その設定は `chezmoi/base/.config/jj/config.toml` にある。
+`signing.key` がない Mac では、未署名の自分の commit を push できない。
+
+既存の鍵から移るときは、接続、push、GitHub 上の署名の表示を確認し、しばらく使ってから古い公開鍵を GitHub から消す。
 
 ## Nushell
 

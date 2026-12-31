@@ -6,8 +6,10 @@ min_version = "2026.12.22"
 
 # mise が Homebrew のパッケージを直接取得する。brew コマンド自体は入らない。
 # このリポジトリの設定が前提にしているものだけを書く。
+# adopt: /Applications に同じアプリがあれば置き換えずに引き継ぐ (内容が違えばエラーで止まる)
 [bootstrap.packages]
 "brew:ca-certificates" = { os = "macos" } # home.nix の NIX_SSL_CERT_FILE が参照する
+"brew-cask:secretive" = { os = "macos", adopt = true }
 "brew:git" = { os = "macos" }
 
 # mise bootstrap の最後に毎回実行されるので、再実行しても安全なコマンドだけを書く
